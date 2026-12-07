@@ -496,3 +496,9 @@ If you find our work helpful, feel free to give us a cite.
     year = {2026}
 }
 ```
+
+## ✨ Contributors
+Thanks to all people who contributed to this project!
+[![Contributors](https://contrib.rocks/image?repo=Ritwickdeyn/Ornith-1)](https://github.com/Ritwickdeyn/Ornith-1/graphs/contributors)
+## 📄 License
+MIT
