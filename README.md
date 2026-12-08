@@ -502,3 +502,43 @@ Thanks to all people who contributed to this project!
 [![Contributors](https://contrib.rocks/image?repo=Ritwickdeyn/Ornith-1)](https://github.com/Ritwickdeyn/Ornith-1/graphs/contributors)
 ## 📄 License
 MIT
+
+
+## Circuit Breaker
+
+Protect downstream services with Resilience4j.
+
+### Example
+```java
+@CircuitBreaker(name = "payment", fallbackMethod = "paymentFallback")
+public PaymentResult processPayment(Order order) {
+    return paymentClient.charge(order);
+}
+
+public PaymentResult paymentFallback(Order order, Exception e) {
+    log.warn("Payment down, queueing for retry: {}", e.getMessage());
+    paymentRetryQueue.enqueue(order);
+    return PaymentResult.pending();
+}
+```
+
+### Configuration
+```yaml
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 20
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 5
+    instances:
+      payment:
+        base-config: default
+      search:
+        sliding-window-size: 50
+        failure-rate-threshold: 30
+```
+
+### States
+Closed → Open (50% failure) → Half-Open → Closed (success) or Open (failure)
